@@ -9,7 +9,7 @@ CREATE TABLE Hospedes (
     CPF VARCHAR(11) NOT NULL UNIQUE,
     telefone VARCHAR(11) NOT NULL,
     email VARCHAR(120) NOT NULL UNIQUE,
-    temPet BOOLEAN NOT NULL DEFAULT FALSE,
+    temPet INT NOT NULL DEFAULT 0,
     status VARCHAR(30) NOT NULL DEFAULT 'Ativo',
     PRIMARY KEY (idHospede)
 );
@@ -20,8 +20,8 @@ CREATE TABLE Quartos (
     numeroQuarto INT NOT NULL,
     numeroAndar INT NOT NULL,
     ocupacaoMax INT NOT NULL,
-    aceitaPet BOOLEAN NOT NULL DEFAULT FALSE,
-    disponivel BOOLEAN NOT NULL DEFAULT TRUE,
+    aceitaPet INT NOT NULL DEFAULT 0,
+    disponivel INT NOT NULL DEFAULT 1,
     descricao VARCHAR(255),
     valorQuarto DECIMAL(10,2) NOT NULL,
     PRIMARY KEY (idQuarto),
@@ -50,7 +50,7 @@ CREATE TABLE Servicos (
     nome VARCHAR(100) NOT NULL UNIQUE,
     descricao VARCHAR(255),
     valor DECIMAL(10,2) NOT NULL,
-    disponivel BOOLEAN NOT NULL DEFAULT TRUE,
+    disponivel INT NOT NULL DEFAULT 1,
     PRIMARY KEY (idServico),
     CHECK (valor >= 0)
 );
