@@ -14,6 +14,7 @@ Sistema criado para registrar entrada, saida, forma de pagamento, tipo de quarto
 
 ## Diagrama de Relacional
 
-Workbench
+<img width="856" height="699" alt="image" src="https://github.com/user-attachments/assets/a5910f4e-738c-4002-8634-f50f8b5e9880" />
+
 
 
