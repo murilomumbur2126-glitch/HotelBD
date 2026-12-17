@@ -1,4 +1,3 @@
-USE HotelDB;
 
 -- =====================================================
 -- CENÁRIO 1: PREPARAÇÃO E CONFIGURAÇÃO DO HOTEL
@@ -18,11 +17,11 @@ VALUES
 INSERT INTO Funcionarios
 (nome, CPF, telefone, cargo, dataContratacao, salario, status)
 VALUES
-('Silvio Santos', '23456789012', '84988880001', 'Gerente', '2025-01-10', 4500.00, 'Ativo'),
-('Xuxa Maneghel', '23456789013', '84988880002', 'Recepcionista', '2025-02-15', 2200.00, 'Ativo'),
-('Pedrin Lucas', '23456789014', '84988880003', 'Recepcionista', '2025-03-20', 2200.00, 'Ativo'),
-('P.Diddy', '23456789015', '84988880004', 'Camareira', '2025-04-05', 1800.00, 'Ativo'),
-('Fabio Fernandes Penha', '23456789016', '84988880005', 'Atendente', '2025-05-12', 1900.00, 'Ativo');
+('Roberto Almeida', '23456789012', '84988880001', 'Gerente', '2025-01-10', 4500.00, 'Ativo'),
+('Juliana Costa', '23456789013', '84988880002', 'Recepcionista', '2025-02-15', 2200.00, 'Ativo'),
+('Pedro Henrique Lima', '23456789014', '84988880003', 'Recepcionista', '2025-03-20', 2200.00, 'Ativo'),
+('Ana Paula Martins', '23456789015', '84988880004', 'Camareira', '2025-04-05', 1800.00, 'Ativo'),
+('Marcos Vinicius Rocha', '23456789016', '84988880005', 'Atendente', '2025-05-12', 1900.00, 'Ativo');
 
 INSERT INTO Servicos (nome, descricao, valor, disponivel)
 VALUES
@@ -107,14 +106,97 @@ VALUES
 (5, 'Uma excelente experiencia para minha viagem.', '2026-11-22', 'Sera um prazer receber voce novamente.', 5, 5);
 
 -- =====================================================
--- CONSULTAS PARA CONFERIR OS DADOS INSERIDOS
+-- CENÁRIO 7: CADASTRO DE UM HÓSPEDE SEM RESERVA
+--
+-- Uma pessoa entrou em contato para conhecer o hotel,
+-- realizou o cadastro, mas ainda não confirmou hospedagem.
+-- O registro permitirá identificar clientes potenciais.
+-- =====================================================
+INSERT INTO Hospedes
+(nome, CPF, telefone, email, temPet, status)
+VALUES
+('Renata Alves Martins', '12345678906', '84999990006',
+ 'renata.martins@email.com', FALSE, 'Ativo');
+
+
+-- =====================================================
+-- CENÁRIO 8: REGISTROS DE TESTE ESQUECIDOS NA PRODUÇÃO
+--
+-- Três consumos temporários foram gravados durante testes
+-- de integração. Serão investigados no script-dql.sql e
+-- excluídos somente após confirmar suas PRIMARY KEYS.
+-- =====================================================
+INSERT INTO Consumo
+(dataConsumo, quantidade, valorTotal, observacao, idReserva, idServico)
+VALUES
+('2026-12-10', 1, 0.00, 'TESTE AUDITORIA - consumo temporario A', 1, 1),
+('2026-12-10', 1, 0.00, 'TESTE AUDITORIA - consumo temporario B', 2, 2),
+('2026-12-10', 1, 0.00, 'TESTE AUDITORIA - consumo temporario C', 3, 3);
+
+
+-- =====================================================
+-- CENÁRIO 9: AUDITORIA E ATUALIZAÇÃO CADASTRAL/OPERACIONAL
+--
+-- Execute estes UPDATEs somente depois de executar os
+-- SELECTs de investigação no script-dql.sql.
+-- Os IDs abaixo são os resultados esperados numa execução
+-- limpa. Se o SGBD retornar outros IDs, use os IDs reais.
 -- =====================================================
 
-SELECT * FROM Hospedes;
-SELECT * FROM Quartos;
-SELECT * FROM Funcionarios;
-SELECT * FROM Servicos;
-SELECT * FROM Reserva;
-SELECT * FROM Pagamentos;
-SELECT * FROM Consumo;
-SELECT * FROM Avaliacoes;
+-- Atualização 1: corrigir telefone e registrar revisão cadastral.
+UPDATE Hospedes
+SET telefone = '84997770001',
+    dataUltimaAtualizacao = '2026-12-16'
+WHERE idHospede = 1;
+
+-- Atualização 2: corrigir telefone e registrar revisão cadastral.
+UPDATE Hospedes
+SET telefone = '84997770002',
+    dataUltimaAtualizacao = '2026-12-16'
+WHERE idHospede = 2;
+
+-- Atualização 3: reajustar valor e registrar manutenção do quarto 101.
+UPDATE Quartos
+SET valorQuarto = 190.00,
+    observacaoManutencao = 'Revisao eletrica e troca de roupa de cama em dezembro de 2026',
+    descricao = 'Quarto duplo reformado com cama de casal e banheiro privativo'
+WHERE idQuarto = 1;
+
+-- Atualização 4: reajustar valor e registrar manutenção do quarto 102.
+UPDATE Quartos
+SET valorQuarto = 270.00,
+    observacaoManutencao = 'Ar-condicionado revisado em dezembro de 2026',
+    descricao = 'Quarto triplo revisado, aceita animais de estimacao'
+WHERE idQuarto = 2;
+
+-- Atualização 5: atualizar telefone da recepcionista Juliana Costa.
+UPDATE Funcionarios
+SET telefone = '84987770002'
+WHERE idFuncionario = 2;
+
+-- Atualização 6: atualizar telefone do recepcionista Pedro Henrique Lima.
+UPDATE Funcionarios
+SET telefone = '84987770003'
+WHERE idFuncionario = 3;
+
+-- Atualização 7: reajustar o preço do café da manhã.
+UPDATE Servicos
+SET valor = 35.00
+WHERE idServico = 1;
+
+-- Atualização 8: reajustar o preço da lavanderia.
+UPDATE Servicos
+SET valor = 28.00
+WHERE idServico = 2;
+
+
+-- =====================================================
+-- CENÁRIO 10: EXPURGO DE REGISTROS INVÁLIDOS
+--
+-- Execute somente depois da investigação de exclusão
+-- no script-dql.sql e confirme os IDs retornados.
+-- Em uma execução limpa, os IDs esperados são 6, 7 e 8.
+-- =====================================================
+DELETE FROM Consumo WHERE idConsumo = 6;
+DELETE FROM Consumo WHERE idConsumo = 7;
+DELETE FROM Consumo WHERE idConsumo = 8;

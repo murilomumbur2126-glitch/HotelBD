@@ -117,3 +117,27 @@ CREATE TABLE Avaliacoes (
     UNIQUE (idReserva),
     CHECK (nota BETWEEN 1 AND 5)
 );
+
+-- =====================================================
+-- ETAPA 1: EVOLUÇÃO DA ESTRUTURA DO BANCO
+-- =====================================================
+
+-- Regra de negócio: a recepção precisa saber quando os dados
+-- cadastrais de cada hóspede foram revisados. O DEFAULT
+-- preenche os registros existentes sem quebrar a tabela.
+ALTER TABLE Hospedes
+ADD COLUMN dataUltimaAtualizacao DATE NOT NULL
+DEFAULT '2026-12-16';
+
+-- Regra de negócio: a equipe de manutenção precisa registrar
+-- observações sobre o estado e as intervenções nos quartos.
+-- O DEFAULT mantém os registros existentes válidos.
+ALTER TABLE Quartos
+ADD COLUMN observacaoManutencao VARCHAR(255) NOT NULL
+DEFAULT 'Sem observacoes';
+
+-- Regra de negócio: descrições de quartos podem precisar de
+-- mais detalhes sobre acessibilidade, reformas e itens.
+-- O campo foi ampliado de VARCHAR(255) para VARCHAR(500).
+ALTER TABLE Quartos
+MODIFY COLUMN descricao VARCHAR(500);
